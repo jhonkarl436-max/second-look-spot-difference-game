@@ -12,6 +12,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = c;
     ctx.beginPath();
     ctx.moveTo(-22, 0);
@@ -35,6 +39,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = c;
     ctx.fillRect(-18, -12, 36, 28);
     ctx.fillStyle = "#c0392b";
@@ -56,6 +64,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = "#795548";
     ctx.fillRect(-16, -5, 32, 22);
     ctx.fillStyle = c;
@@ -76,6 +88,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.strokeStyle = c;
     ctx.lineWidth = 3;
     ctx.beginPath();
@@ -93,6 +109,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = "#8d6e63";
     ctx.fillRect(-3, 0, 6, 22);
     ctx.fillStyle = c;
@@ -106,6 +126,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.strokeStyle = "#333";
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -125,6 +149,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.strokeStyle = "#7f8c8d";
     ctx.beginPath();
     ctx.moveTo(0, 16);
@@ -143,6 +171,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = c;
     ctx.beginPath();
     ctx.moveTo(0, -22);
@@ -164,6 +196,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = c;
     ctx.fillRect(-4, -18, 8, 30);
     ctx.fillRect(-12, -8, 7, 12);
@@ -177,6 +213,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = c;
     ctx.beginPath();
     ctx.moveTo(-8, 16);
@@ -193,6 +233,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = "#4e342e";
     ctx.fillRect(-16, -22, 32, 44);
     ctx.fillStyle = c;
@@ -211,6 +255,10 @@
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0, 0, 0, 0.4)";
+    ctx.shadowBlur = 8;
+    ctx.shadowOffsetY = 4;
+    ctx.shadowOffsetX = 0;
     ctx.fillStyle = c;
     ctx.fillRect(-15, -22, 5, 38);
     ctx.fillRect(10, -22, 5, 38);
@@ -355,6 +403,20 @@
       }
     }
 
+    // 3.5 Layered Background Backdrop (Rolling Hills/Ridges)
+    ctx.fillStyle = scene.sky[1];
+    ctx.globalAlpha = 0.55;
+    ctx.beginPath();
+    ctx.moveTo(0, h * 0.68);
+    for (let lx = 0; lx <= w; lx += w * 0.15) {
+      ctx.quadraticCurveTo(lx + w * 0.075, h * (0.63 + Math.sin(lx * 0.01 + scene.seed) * 0.05), lx + w * 0.15, h * 0.68);
+    }
+    ctx.lineTo(w, h * 0.7);
+    ctx.lineTo(0, h * 0.7);
+    ctx.closePath();
+    ctx.fill();
+    ctx.globalAlpha = 1.0;
+
     // 4. Ground Fill
     ctx.fillStyle = scene.ground;
     ctx.fillRect(0, h * 0.7, w, h * 0.3);
@@ -440,6 +502,10 @@
         ctx.save();
         ctx.translate(px, py);
         ctx.scale(scaleMod * 0.75, 0.75); // Slightly smaller to hide in scene
+        ctx.shadowColor = "rgba(0, 0, 0, 0.35)";
+        ctx.shadowBlur = 6;
+        ctx.shadowOffsetY = 3;
+        ctx.shadowOffsetX = 0;
         ctx.fillStyle = itemColor;
         ctx.strokeStyle = itemColor;
         ctx.lineWidth = 2;
@@ -492,21 +558,37 @@
       const isFound = found && (Array.isArray(found) ? found.includes(i) : (found instanceof Set ? found.has(i) : found[i]));
       if (isFound) {
         ctx.save();
+        // Larger gold found-ring
         ctx.strokeStyle = "#f1c40f";
-        ctx.lineWidth = 4;
+        ctx.lineWidth = 5;
         ctx.beginPath();
-        ctx.arc(px, py, w * 0.028, 0, Math.PI * 2);
+        ctx.arc(px, py, w * 0.038, 0, Math.PI * 2);
         ctx.stroke();
 
+        // White inner ring
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(px, py, w * 0.031, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Checkmark
         ctx.strokeStyle = "#2ecc71";
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.moveTo(px - 5, py);
+        ctx.moveTo(px - 6, py);
         ctx.lineTo(px - 2, py + 5);
-        ctx.lineTo(px + 7, py - 5);
+        ctx.lineTo(px + 8, py - 5);
         ctx.stroke();
         ctx.restore();
       }
     });
+
+    // 8. Subtle Vignette
+    const vig = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.35, w / 2, h / 2, Math.max(w, h) * 0.75);
+    vig.addColorStop(0, "rgba(0, 0, 0, 0)");
+    vig.addColorStop(1, "rgba(0, 0, 0, 0.4)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, w, h);
   };
 })();

@@ -269,9 +269,14 @@
         const radius = w * 0.04 + Math.sin(time) * (w * 0.01);
         ctxB.save();
         ctxB.strokeStyle = '#f1c40f';
-        ctxB.lineWidth = 4;
+        ctxB.lineWidth = 5;
         ctxB.beginPath();
-        ctxB.arc(hx, hy, Math.max(10, radius), 0, Math.PI * 2);
+        ctxB.arc(hx, hy, Math.max(12, radius), 0, Math.PI * 2);
+        ctxB.stroke();
+        ctxB.strokeStyle = '#ffffff';
+        ctxB.lineWidth = 2.5;
+        ctxB.beginPath();
+        ctxB.arc(hx, hy, Math.max(8, radius * 0.8), 0, Math.PI * 2);
         ctxB.stroke();
         ctxB.restore();
       }
