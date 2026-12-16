@@ -1,6 +1,6 @@
 # Second Look: Twenty-Four Rooms
 
-[![make.fun](https://make.fun/badge.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
+[![make.fun](https://make.fun/badge/best-spot-the-difference-game-20261216-0400.svg)](https://make.fun/bounty/best-spot-the-difference-game-20261216-0400)
 
 **Second Look: Twenty-Four Rooms** is an engaging spot-the-difference puzzle game featuring 24 pictures, 480 differences, and 8 worlds. Test your observation skills across beautifully rendered rooms with a rich set of mechanics.
 
